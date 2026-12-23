@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FIELD AUCTION item",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "field",
+    "reviewed",
+    "imageUrl",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field": {
+      "type": "string",
+      "enum": [
+        "cricket",
+        "movies",
+        "football",
+        "cars",
+        "other"
+      ]
+    },
+    "reviewed": {
+      "type": "boolean"
+    },
+    "imageUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "rating",
+          "maxRating",
+          "evidenceUrl",
+          "reviewed"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxRating": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "evidenceUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "reviewed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
