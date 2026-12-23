@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>FIELD AUCTION</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">FA</span><span>FIELD <b>AUCTION</b></span></a><span id="connection" class="pill">LOCAL DEMO</span></header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><p class="eyebrow">LIVE MULTIPLAYER AUCTION</p><h1>Build your squad.<br><em>Win the auction.</em></h1><p class="muted">Create a room, invite friends and compete for the best items with virtual coins.</p>
+  <div class="hero-actions"><button id="showCreate" class="primary">Create room</button><button id="showJoin" class="secondary">Join with code</button></div></div>
+  <div class="feature-grid"><article><span>01</span><h3>Live bidding</h3><p>Compete in real time with room players.</p></article><article><span>02</span><h3>Fair ratings</h3><p>Average only reviewed public-source ratings.</p></article><article><span>03</span><h3>Squad strategy</h3><p>Manage your coins and winning items.</p></article></div>
+</section>
+<section id="create" class="screen panel">
+  <button class="back" data-back>← Back</button><p class="eyebrow">NEW ROOM</p><h2>Create your auction</h2>
+  <label>Your player name<input id="hostName" maxlength="18" value="Host"></label>
+  <label>Category<select id="category"><option value="cricket">Cricket</option><option value="football">Football</option><option value="movies">Movies</option><option value="cars">Cars</option><option value="other">Other</option></select></label>
+  <label>Starting coins<input id="startingCoins" type="number" min="10" max="100000" value="1000"></label>
+  <label>Bid increment<input id="increment" type="number" min="1" max="10000" value="10"></label>
+  <button id="createRoom" class="primary full">Create room</button>
+</section>
+<section id="join" class="screen panel">
+  <button class="back" data-back>← Back</button><p class="eyebrow">JOIN ROOM</p><h2>Enter room code</h2>
+  <label>Your player name<input id="joinName" maxlength="18" placeholder="Enter your name"></label>
+  <label>Room code<input id="roomCode" maxlength="6" placeholder="ABC123" class="code-input"></label>
+  <button id="joinRoom" class="primary full">Join auction</button>
+</section>
+<section id="lobby" class="screen">
+  <div class="room-head"><div><p class="eyebrow">AUCTION ROOM</p><h2 id="roomTitle">Room</h2><p class="muted">Share this code with your friends</p></div><button id="copyCode" class="secondary">Copy code</button></div>
+  <div class="code-banner"><span>ROOM CODE</span><strong id="roomCodeView">------</strong></div>
+  <div class="two-col"><div class="card"><h3>Players <span id="playerCount" class="count">0</span></h3><div id="playerList" class="player-list"></div></div><div class="card"><h3>Game rules</h3><ul class="rules"><li>Starting bid = item points</li><li>Highest valid bid wins</li><li>No bids = Unsold</li><li>Late joiners are spectators</li><li>Host transfers if host leaves</li></ul></div></div>
+  <button id="startAuction" class="primary full">Start auction</button><p id="lobbyNote" class="muted small"></p>
+</section>
+<section id="game" class="screen">
+ <div class="game-head"><div><p class="eyebrow">LIVE AUCTION</p><h2 id="gameRoom">Room</h2></div><div class="wallet"><span>YOUR COINS</span><strong id="myCoins">0</strong></div></div>
+ <div class="game-layout">
+  <div class="item-card">
+   <div class="item-top"><span id="itemCategory" class="tag">CRICKET</span><span id="itemNumber" class="muted small">ITEM 1</span></div>
+   <div class="item-art" id="itemArt">🏏</div><h2 id="itemName">Waiting for item</h2>
+   <p id="itemDescription" class="muted">The host will start the auction.</p>
+   <div class="rating-row"><div><span class="muted small">AVERAGE RATING</span><strong id="itemRating">— / 10</strong></div><div><span class="muted small">STARTING BID</span><strong id="startingBid">—</strong></div></div>
+   <div class="current-bid"><span class="muted small">CURRENT HIGHEST BID</span><strong id="currentBid">0</strong><span id="bidderName" class="muted small">No bids yet</span></div>
+   <div class="bid-actions"><button id="bidButton" class="primary">Bid <span id="bidAmount">10</span></button><button id="nextItem" class="secondary">Next item →</button></div>
+   <p id="gameMessage" class="small muted">Waiting for auction…</p>
+  </div>
+  <aside class="side-stack"><div class="card"><h3>Players</h3><div id="gamePlayers" class="player-list"></div></div><div class="card"><h3>Recent activity</h3><div id="activity" class="activity">No bids yet.</div></div><div class="card"><h3>Your wins</h3><div id="myWins" class="wins">No items won yet.</div></div></aside>
+ </div>
+</section>
+<section id="results" class="screen panel">
+ <p class="eyebrow">AUCTION COMPLETE</p><h2>Final leaderboard</h2><div id="leaderboard" class="leaderboard"></div><button id="backHome" class="primary full">Back to home</button>
+</section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<footer>FIELD AUCTION · Virtual game coins only · No real-money transactions</footer>
+<script type="module" src="app.js"></script>
+</body></html>
